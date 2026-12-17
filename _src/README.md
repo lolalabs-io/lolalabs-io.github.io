@@ -35,10 +35,13 @@ adding photos: re-save them with Pillow, which drops it unless told otherwise.
 
 ## Fonts
 
-Outfit and Figtree, served from `assets/fonts` under the SIL Open Font License
+Outfit, Figtree and Caveat (the handwritten note on the headline), served from
+`assets/fonts` under the SIL Open Font License
 (`assets/fonts/OFL-*.txt`).
 
 ## Also served here
 
-`/legal/…` comes from the separate `legal` repository (privacy and support pages of the
+`/legal/…` comes from the separate `lolalabs-io/legal` repository (privacy and support pages of the
 apps). Don't create a `legal` folder in this repository.
+
+Commit as Lola Labs: `git -c user.name='Lola Labs' -c user.email=hello@lolalabs.io commit …`
