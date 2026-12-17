@@ -84,7 +84,11 @@
   const scrollFx = () => {
     const vh = innerHeight;
     all('.pic').forEach(e => { const b = e.getBoundingClientRect(), k = still.matches ? 1 : (vh * .86 - b.top) / (vh * .5); e.style.setProperty('--p', clamp(k) * 100 - (k <= 0 ? 17 : 0)); });
-    const z = $('.bec'); if (z) { const b = z.getBoundingClientRect(); trace(still.matches ? .52 : (-b.top + vh * .25) / (b.height - vh * .75)); }
+    const z = $('.bec'); if (z) {
+      // Progress runs from a quarter-stage before the stage pins to the moment it unpins.
+      const b = z.getBoundingClientRect(), s = $('.stk'), h = s.offsetHeight, top = parseFloat(getComputedStyle(s).top) || 0;
+      trace(still.matches ? .52 : (top - b.top + h * .25) / (b.height - h * .75));
+    }
     const f = $('.fan'); if (f) { const b = f.getBoundingClientRect(); f.style.setProperty('--s', still.matches ? 0 : Math.max(-1, Math.min(1, (b.top + b.height / 2 - vh / 2) / vh))); }
   };
 
