@@ -15,7 +15,11 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / '_src'
 SITE = 'https://lolalabs.io'
-UPDATED = '2026-12-17'
+UPDATED = '2026-12-18'
+# Visits are counted in TripQuill's Umami, through tripquill.app (its site-analytics
+# guide); data-domains keeps a local preview out of the numbers.
+STATS = ('<script defer src="https://tripquill.app/s/t.js" data-website-id="aa1fa6b7-91c5-40ce-b709-5d89e7773604"'
+         ' data-domains="lolalabs.io" data-before-send="tqBeforeSend"></script>')
 
 # ---------------------------------------------------------------- the logo
 LOGO = (SRC / 'logo.svg').read_text()
@@ -98,7 +102,7 @@ T = {
    lh='Lola is real', lp='The studio is named after our cat. Tabby stripes, white chest, hard to impress.',
    lola='Lola, a tabby cat with a white chest and yellow eyes, looking at the camera',
    bh='That’s her in the logo.', fig='Lola sitting on a chair, with the line of the logo drawn around her',
-   ch='Lola doesn’t answer email.\nWe do.', c=['Help with TripQuill', 'Press', 'Anything else'], pressl='Press page',
+   ch='Lola doesn’t answer email.\nWe do.', c=['Help with TripQuill', 'Press', 'Anything else'], pressl='Press page', priv='Privacy',
    nf_title='Page not found · Lola Labs', nf_h='This page isn’t here.', nf_p='Even Lola couldn’t find it.', nf_a='Go to the home page', nf_alt='Lola peeking out from behind a wall'),
  'pt': dict(path='/pt/', lang='pt-BR', hreflang='pt-BR', og='pt_BR', tq='https://tripquill.app/pt', press='https://tripquill.app/pt/press',
    title='Lola Labs · Um pequeno estúdio de apps do Brasil', desc='A Lola Labs é um pequeno estúdio de apps do Brasil. A gente faz o TripQuill, um app de viagem pra iPhone, iPad e Android.',
@@ -112,7 +116,7 @@ T = {
    lh='A Lola existe', lp='O estúdio leva o nome da nossa gata. Rajada, de peito branco e difícil de impressionar.',
    lola='Lola, uma gata rajada de peito branco e olhos amarelos, olhando pra câmera',
    bh='É ela no logo.', fig='A Lola sentada numa cadeira, com a linha do logo desenhada em volta dela',
-   ch='A Lola tá dormindo.\nFala com a gente.', c=['Ajuda com o TripQuill', 'Imprensa', 'Outros assuntos'], pressl='Página de imprensa',
+   ch='A Lola tá dormindo.\nFala com a gente.', c=['Ajuda com o TripQuill', 'Imprensa', 'Outros assuntos'], pressl='Página de imprensa', priv='Privacidade',
    nf_title='Página não encontrada · Lola Labs', nf_h='Essa página não existe.', nf_p='Nem a Lola achou.', nf_a='Ir pra página inicial', nf_alt='A Lola espiando de trás de uma parede'),
  'es': dict(path='/es/', lang='es-419', hreflang='es', og='es_LA', tq='https://tripquill.app/es', press='https://tripquill.app/es/press',
    title='Lola Labs · Un pequeño estudio de apps de Brasil', desc='Lola Labs es un pequeño estudio de apps de Brasil. Hacemos TripQuill, una app de viajes para iPhone, iPad y Android.',
@@ -126,7 +130,7 @@ T = {
    lh='Lola existe', lp='El estudio lleva el nombre de nuestra gata. Atigrada, de pecho blanco y difícil de impresionar.',
    lola='Lola, una gata atigrada de pecho blanco y ojos amarillos, mirando a la cámara',
    bh='Es la del logo.', fig='Lola sentada en una silla, con la línea del logo dibujada a su alrededor',
-   ch='Lola te deja en visto.\nNosotros no.', c=['Ayuda con TripQuill', 'Prensa', 'Otros temas'], pressl='Página de prensa',
+   ch='Lola te deja en visto.\nNosotros no.', c=['Ayuda con TripQuill', 'Prensa', 'Otros temas'], pressl='Página de prensa', priv='Privacidad',
    nf_title='Página no encontrada · Lola Labs', nf_h='Esta página no existe.', nf_p='Ni Lola la encontró.', nf_a='Ir a la página de inicio', nf_alt='Lola asomándose detrás de una pared'),
 }
 NL = '\n'  # a line break inside a heading
@@ -153,7 +157,8 @@ def head(t, title, desc, url, extra=''):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={ver('assets/site.css')}">
-<script>document.documentElement.classList.add('js')</script>{extra}
+<script>document.documentElement.classList.add('js')</script>
+{STATS}{extra}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lola Labs">
 <meta property="og:title" content="{e(title)}">
@@ -234,7 +239,7 @@ def page(code):
 <li><span>{e(t['c'][2])}</span><a href="mailto:{HELLO}">{HELLO}</a></li></ul></section></div>
 </main>
 <div class="end"><div class="word" aria-hidden="true"><span>Lola</span>{mark(True)}<span>Labs</span></div>
-<footer class="w foot"><span>© 2026 Lola Labs</span><span>lolalabs.io</span></footer></div>
+<footer class="w foot"><span>© 2026 Lola Labs</span><a href="https://tripquill.app/privacy/policy?lang={code}">{e(t['priv'])}</a><span>lolalabs.io</span></footer></div>
 </div>
 <script src="/assets/site.js?v={ver('assets/site.js')}" defer></script>
 </body>
